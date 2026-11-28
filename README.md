@@ -1,5 +1,9 @@
 # Awesome Talking Head Skills
 
+<!-- yarkr:badges:start -->
+[![Indexed on Yarkr](https://api.yarkr.com/functions/v1/api/api/v1/badges/repos/Pluviobyte/awesome-talking-head-skills/version.svg)](https://yarkr.com/arks/pluviobyte/awesome-talking-head-skills)
+<!-- yarkr:badges:end -->
+
 把做得好的口播（talking head）博主的出镜方式，拆成 AI Agent 能直接用的 Skill：手势词汇表、节拍规则、表情、机位、开头结构和禁止动作。
 
 用 Agent 加视频模型做口播数字人时，最常见的问题是手乱比划、崩手、表情和内容对不上。只写「自然讲解、手势丰富」，模型就真的给你「丰富」。这个仓库做的事，是把真人博主的动作规律逐帧数出来，翻译成模型能执行的文字。
@@ -78,6 +82,40 @@ cp -r skills/talking-head-li-yifan <你的项目>/.claude/skills/
 ## 贡献
 
 欢迎补充新的博主。按 [talking-head-analyzer](skills/talking-head-analyzer/SKILL.md) 的流程拆解，提交时附上 `skills/talking-head-<slug>/` 目录、`samples/talking-head-<slug>/` 的开头片段、`data/samples.csv` 的新增行和本 README 表格的新增行。
+
+<!-- yarkr:install:start -->
+## Install with Yarkr
+
+This repo is indexed on [Yarkr](https://yarkr.com/arks/pluviobyte/awesome-talking-head-skills) as the ark [pluviobyte/awesome-talking-head-skills](https://yarkr.com/arks/pluviobyte/awesome-talking-head-skills), so its skills install into Claude Code, Codex, Cursor and other agent harnesses with one command.
+
+### CLI
+
+Install the whole ark, which Yarkr keeps equal to this repo:
+
+```bash
+npx yarkr-cli sync pluviobyte/awesome-talking-head-skills
+```
+
+Or add individual skills:
+
+```bash
+npx yarkr-cli add skill:pluviobyte/awesome-talking-head-skills/talking-head-analyzer
+npx yarkr-cli add skill:pluviobyte/awesome-talking-head-skills/talking-head-dashi
+npx yarkr-cli add skill:pluviobyte/awesome-talking-head-skills/talking-head-li-yifan
+```
+
+No Node.js? `curl -fsSL https://yarkr.com/install.sh | sh` (macOS, Linux) or `irm https://yarkr.com/install.ps1 | iex` (Windows PowerShell) installs `yarkr` as a standalone binary; then type `yarkr` in place of `npx yarkr-cli`.
+
+### MCP
+
+Connect your agent to the ark over MCP:
+
+```bash
+npx yarkr-cli mcp add pluviobyte/awesome-talking-head-skills
+```
+
+Or point any MCP client at `https://api.yarkr.com/functions/v1/api/mcp/o/pluviobyte/awesome-talking-head-skills`.
+<!-- yarkr:install:end -->
 
 ## License
 
